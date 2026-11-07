@@ -219,27 +219,27 @@ export const RecordPaperComplaintPage: React.FC = () => {
         ) : (
           /* Intake Form */
           <div className="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
-            <div className="bg-[#002147] text-white p-5 border-b-2 border-[#D4AF37]">
-              <h2 className="text-sm font-bold uppercase tracking-wide flex items-center gap-2">
-                <FileEdit className="w-4 h-4 text-[#D4AF37]" />
+            <div className="bg-[#002147] text-white p-6 border-b-2 border-[#D4AF37]">
+              <h2 className="text-base font-bold uppercase tracking-wide flex items-center gap-2">
+                <FileEdit className="w-5 h-5 text-[#D4AF37]" />
                 <span>Record Physical / Paper Complaint</span>
               </h2>
-              <p className="text-xs text-slate-300 mt-0.5">
+              <p className="text-sm text-slate-300 mt-1">
                 For complaints received in-person or submitted on physical paper at the IST office.
               </p>
             </div>
 
             {errorMessage && (
-              <div className="m-6 p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+              <div className="m-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2.5">
+                <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="p-6 space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4.5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                     Student Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -248,12 +248,12 @@ export const RecordPaperComplaintPage: React.FC = () => {
                     placeholder="e.g. Kwabena Asante"
                     value={formData.studentName}
                     onChange={(e) => setFormData({ ...formData, studentName: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                     Index Number <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -264,12 +264,12 @@ export const RecordPaperComplaintPage: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, indexNumber: e.target.value.toUpperCase() })
                     }
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden uppercase"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden uppercase"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                     Student Phone Number <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -278,31 +278,31 @@ export const RecordPaperComplaintPage: React.FC = () => {
                     placeholder="e.g. 0244123456"
                     value={formData.phoneNumber}
                     onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Student Email <span className="text-slate-400 font-normal">(Optional)</span>
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
+                    Student Email <span className="text-slate-400 font-normal lowercase">(optional)</span>
                   </label>
                   <input
                     type="email"
                     placeholder="student@atu.edu.gh"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                     Programme of Study
                   </label>
                   <select
                     value={formData.programme}
                     onChange={(e) => setFormData({ ...formData, programme: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   >
                     <option value="">Select Programme</option>
                     {programmes.map((p) => (
@@ -314,7 +314,7 @@ export const RecordPaperComplaintPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                     Academic Level <span className="text-red-500">*</span>
                   </label>
                   <select
@@ -322,7 +322,7 @@ export const RecordPaperComplaintPage: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, academicYearLevel: e.target.value })
                     }
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   >
                     {levels.map((lvl) => (
                       <option key={lvl} value={lvl}>
@@ -333,13 +333,13 @@ export const RecordPaperComplaintPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                     Semester <span className="text-red-500">*</span>
                   </label>
                   <select
                     value={formData.semester}
                     onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   >
                     {semesters.map((s) => (
                       <option key={s} value={s}>
@@ -350,8 +350,8 @@ export const RecordPaperComplaintPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Course Code <span className="text-slate-400 font-normal">(Optional)</span>
+                  <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
+                    Course Code <span className="text-slate-400 font-normal lowercase">(optional)</span>
                   </label>
                   <input
                     type="text"
@@ -360,21 +360,21 @@ export const RecordPaperComplaintPage: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, courseCode: e.target.value.toUpperCase() })
                     }
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden uppercase"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden uppercase"
                   />
                 </div>
               </div>
 
               {/* Nature of Complaint */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-2">
+                <label className="block text-xs font-semibold text-slate-700 uppercase mb-2">
                   Nature of Complaint (Checkboxes from paper form)
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm">
                   {['CONT_ASS', 'MIDSEM', 'END_OF_SEM', 'OTHERS'].map((key) => (
                     <label
                       key={key}
-                      className={`p-2.5 rounded-lg border cursor-pointer flex items-center space-x-2 ${
+                      className={`p-3 rounded-lg border cursor-pointer flex items-center space-x-2.5 ${
                         formData.natureKeys.includes(key)
                           ? 'bg-[#002147] text-white font-bold border-[#002147]'
                           : 'bg-slate-50 border-slate-200 text-slate-700'
@@ -400,8 +400,8 @@ export const RecordPaperComplaintPage: React.FC = () => {
                 </div>
 
                 {isOthersChecked && (
-                  <div className="mt-3">
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <div className="mt-3.5">
+                    <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                       Specify Nature of Complaint <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -412,7 +412,7 @@ export const RecordPaperComplaintPage: React.FC = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, othersSpecification: e.target.value })
                       }
-                      className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                      className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
                     />
                   </div>
                 )}
@@ -420,7 +420,7 @@ export const RecordPaperComplaintPage: React.FC = () => {
 
               {/* Statement */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 uppercase mb-1.5">
                   Statement of Complaint (Transcribed from paper) <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -429,7 +429,7 @@ export const RecordPaperComplaintPage: React.FC = () => {
                   placeholder="Enter or transcribe student's statement here..."
                   value={formData.statement}
                   onChange={(e) => setFormData({ ...formData, statement: e.target.value })}
-                  className="w-full p-3 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  className="w-full p-3.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                 />
               </div>
 
@@ -437,7 +437,7 @@ export const RecordPaperComplaintPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={recording}
-                  className="px-6 py-2.5 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-xs font-bold flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   <FileEdit className="w-4 h-4 text-[#D4AF37]" />
                   <span>{recording ? 'Logging Paper Complaint...' : 'Register Paper Complaint'}</span>

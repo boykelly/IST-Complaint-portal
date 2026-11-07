@@ -1,11 +1,12 @@
 {
-  "projectId": "aerobic-centaur-k3rp2",
-  "appId": "1:461838422186:web:cb282388b78d793e6900d3",
-  "apiKey": "AIzaSyCA59cX_BTDHEM1T3sUVPJzwEuQzt6E91k",
-  "authDomain": "aerobic-centaur-k3rp2.firebaseapp.com",
-  "storageBucket": "aerobic-centaur-k3rp2.firebasestorage.app",
-  "messagingSenderId": "461838422186",
+  "projectId": "gen-lang-client-0894139430",
+  "appId": "1:505011257250:web:60fb6202fd8ea4fcd0bcfb",
+  "apiKey": "AIzaSyAzjJhRWHzQMHBT3y_gnd4CfPAQ_LYLx5o",
+  "authDomain": "gen-lang-client-0894139430.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-istcomplaintport-f1f06b3a-cbee-4300-9794-2eee47bb3289",
+  "storageBucket": "gen-lang-client-0894139430.firebasestorage.app",
+  "messagingSenderId": "505011257250",
   "measurementId": "",
-  "oAuthClientId": "461838422186-v8b2acham1vtnnakfgs0gk4ii1t10v6a.apps.googleusercontent.com",
+  "oAuthClientId": "505011257250-0ti562gr346abbdtedeqm9otfij0t5dv.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }

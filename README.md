@@ -9,7 +9,7 @@ Digitises the university's paper **Student's Complaint Form** into an equitable,
 ## 🏛 Institutional Core Design
 
 - **Institution:** ACCRA TECHNICAL UNIVERSITY (ATU)
-- **Department:** INFORMATION SYSTEMS DEPARTMENT (ISD)
+- **Department:** INFORMATION SYSTEMS DEPARTMENT (IST)
 - **Primary Color:** Deep Navy (`#002147`)
 - **Accent Color:** Restrained University Gold (`#D4AF37`)
 - **Branding:** ATU initials-based monogram with support for uploaded official seal in Settings.

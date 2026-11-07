@@ -126,63 +126,63 @@ export const SettingsPage: React.FC = () => {
       <div className="space-y-6">
         {/* Header */}
         <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-          <h1 className="text-xl font-bold text-[#002147] flex items-center gap-2">
-            <Settings className="w-5 h-5 text-[#D4AF37]" />
+          <h1 className="text-2xl font-bold text-[#002147] flex items-center gap-2.5">
+            <Settings className="w-6 h-6 text-[#D4AF37]" />
             <span>Portal Settings & Institutional Configuration</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-sm text-slate-500 mt-1">
             Manage university headings, contact channels, complaint categories, and policy notices.
           </p>
         </div>
 
         {successMsg && (
-          <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
         {errorMsg && (
-          <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-semibold flex items-center gap-2.5">
+            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-200 text-xs font-bold space-x-2">
+        <div className="flex border-b border-slate-200 text-sm font-bold space-x-2">
           <button
             onClick={() => setActiveTab('general')}
-            className={`px-4 py-2.5 border-b-2 flex items-center gap-2 transition-colors cursor-pointer ${
+            className={`px-5 py-3 border-b-2 flex items-center gap-2 transition-colors cursor-pointer ${
               activeTab === 'general'
                 ? 'border-[#002147] text-[#002147] bg-white rounded-t-lg'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
-            <Building className="w-4 h-4 text-[#D4AF37]" />
+            <Building className="w-4.5 h-4.5 text-[#D4AF37]" />
             <span>University & Branding</span>
           </button>
 
           <button
             onClick={() => setActiveTab('categories')}
-            className={`px-4 py-2.5 border-b-2 flex items-center gap-2 transition-colors cursor-pointer ${
+            className={`px-5 py-3 border-b-2 flex items-center gap-2 transition-colors cursor-pointer ${
               activeTab === 'categories'
                 ? 'border-[#002147] text-[#002147] bg-white rounded-t-lg'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
-            <Tag className="w-4 h-4 text-amber-500" />
+            <Tag className="w-4.5 h-4.5 text-amber-500" />
             <span>Complaint Categories ({categories.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('programmes')}
-            className={`px-4 py-2.5 border-b-2 flex items-center gap-2 transition-colors cursor-pointer ${
+            className={`px-5 py-3 border-b-2 flex items-center gap-2 transition-colors cursor-pointer ${
               activeTab === 'programmes'
                 ? 'border-[#002147] text-[#002147] bg-white rounded-t-lg'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
-            <GraduationCap className="w-4 h-4 text-emerald-600" />
+            <GraduationCap className="w-4.5 h-4.5 text-emerald-600" />
             <span>Programmes of Study ({programmes.length})</span>
           </button>
         </div>
@@ -193,9 +193,9 @@ export const SettingsPage: React.FC = () => {
             onSubmit={handleSaveGeneral}
             className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-semibold text-slate-700 mb-1.5 text-xs uppercase">
                   Institution Name (Displayed on Forms & PDFs)
                 </label>
                 <input
@@ -205,12 +205,12 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) =>
                     setSettingsMap({ ...settingsMap, institution_name: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-semibold text-slate-700 mb-1.5 text-xs uppercase">
                   Department Name (Displayed in Headings)
                 </label>
                 <input
@@ -220,12 +220,12 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) =>
                     setSettingsMap({ ...settingsMap, department_name: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Portal Brand Title</label>
+                <label className="block font-semibold text-slate-700 mb-1.5 text-xs uppercase">Portal Brand Title</label>
                 <input
                   type="text"
                   required
@@ -233,12 +233,12 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) =>
                     setSettingsMap({ ...settingsMap, portal_title: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-semibold text-slate-700 mb-1.5 text-xs uppercase">
                   Official University Logo
                 </label>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
@@ -256,7 +256,7 @@ export const SettingsPage: React.FC = () => {
                       onChange={(e) =>
                         setSettingsMap({ ...settingsMap, institution_logo_url: e.target.value })
                       }
-                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden font-mono"
+                      className="w-full px-3.5 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden font-mono"
                     />
                     <div className="flex flex-wrap items-center gap-2">
                       <button
@@ -264,7 +264,7 @@ export const SettingsPage: React.FC = () => {
                         onClick={() =>
                           setSettingsMap({ ...settingsMap, institution_logo_url: '/atu_logo.png' })
                         }
-                        className={`px-2.5 py-1 text-[11px] rounded-md font-semibold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 text-xs rounded-md font-semibold transition-all cursor-pointer ${
                           settingsMap.institution_logo_url === '/atu_logo.png'
                             ? 'bg-[#002147] text-white shadow-xs'
                             : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
@@ -277,7 +277,7 @@ export const SettingsPage: React.FC = () => {
                         onClick={() =>
                           setSettingsMap({ ...settingsMap, institution_logo_url: '/atu_crest.png' })
                         }
-                        className={`px-2.5 py-1 text-[11px] rounded-md font-semibold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 text-xs rounded-md font-semibold transition-all cursor-pointer ${
                           settingsMap.institution_logo_url === '/atu_crest.png'
                             ? 'bg-[#002147] text-white shadow-xs'
                             : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
@@ -291,32 +291,32 @@ export const SettingsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Contact Email</label>
+                <label className="block font-semibold text-slate-700 mb-1.5 text-xs uppercase">Contact Email</label>
                 <input
                   type="email"
                   value={settingsMap.contact_email}
                   onChange={(e) =>
                     setSettingsMap({ ...settingsMap, contact_email: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Contact Phone Number</label>
+                <label className="block font-semibold text-slate-700 mb-1.5 text-xs uppercase">Contact Phone Number</label>
                 <input
                   type="text"
                   value={settingsMap.contact_phone}
                   onChange={(e) =>
                     setSettingsMap({ ...settingsMap, contact_phone: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1 text-xs">
+              <label className="block font-semibold text-slate-700 mb-1.5 text-xs uppercase">
                 Official Privacy Notice & Student Data Governance Statement
               </label>
               <textarea
@@ -325,7 +325,7 @@ export const SettingsPage: React.FC = () => {
                 onChange={(e) =>
                   setSettingsMap({ ...settingsMap, privacy_notice: e.target.value })
                 }
-                className="w-full p-3 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden leading-relaxed"
+                className="w-full p-3.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden leading-relaxed"
               />
             </div>
 
@@ -333,7 +333,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2.5 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-xs font-bold flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
               >
                 <Save className="w-4 h-4 text-[#D4AF37]" />
                 <span>{saving ? 'Saving...' : 'Save Institutional Settings'}</span>
@@ -348,19 +348,19 @@ export const SettingsPage: React.FC = () => {
             {/* Add Category */}
             <form
               onSubmit={handleAddCategory}
-              className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-3"
+              className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4"
             >
-              <h3 className="text-xs font-bold text-[#002147] uppercase tracking-wide">
+              <h3 className="text-sm font-bold text-[#002147] uppercase tracking-wide">
                 Add New Complaint Category
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
                 <input
                   type="text"
                   required
                   placeholder="Key (e.g. TIMETABLE)"
                   value={newCatKey}
                   onChange={(e) => setNewCatKey(e.target.value)}
-                  className="px-3 py-2 border border-slate-300 rounded-lg uppercase"
+                  className="px-3.5 py-2.5 border border-slate-300 rounded-lg uppercase text-sm"
                 />
                 <input
                   type="text"
@@ -368,22 +368,22 @@ export const SettingsPage: React.FC = () => {
                   placeholder="Category Name"
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
-                  className="px-3 py-2 border border-slate-300 rounded-lg"
+                  className="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm"
                 />
                 <input
                   type="text"
                   placeholder="Description / Helper notes"
                   value={newCatDesc}
                   onChange={(e) => setNewCatDesc(e.target.value)}
-                  className="px-3 py-2 border border-slate-300 rounded-lg"
+                  className="px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm"
                 />
               </div>
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#002147] text-white text-xs font-bold rounded-lg flex items-center gap-1.5"
+                  className="px-4.5 py-2.5 bg-[#002147] text-white text-sm font-bold rounded-lg flex items-center gap-2 cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Plus className="w-4 h-4 text-[#D4AF37]" />
                   <span>Add Category</span>
                 </button>
               </div>
@@ -391,34 +391,34 @@ export const SettingsPage: React.FC = () => {
 
             {/* List */}
             <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                   <tr>
-                    <th className="py-2.5 px-4">Key</th>
-                    <th className="py-2.5 px-4">Display Name</th>
-                    <th className="py-2.5 px-4">Description</th>
-                    <th className="py-2.5 px-4">Status</th>
-                    <th className="py-2.5 px-4 text-right">Action</th>
+                    <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Key</th>
+                    <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Display Name</th>
+                    <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Description</th>
+                    <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Status</th>
+                    <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {categories.map((c) => (
                     <tr key={c.id}>
-                      <td className="py-3 px-4 font-mono font-bold text-[#002147]">{c.key}</td>
-                      <td className="py-3 px-4 font-semibold text-slate-900">{c.name}</td>
-                      <td className="py-3 px-4 text-slate-500">{c.description || '—'}</td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#002147]">{c.key}</td>
+                      <td className="py-3.5 px-4 font-semibold text-slate-900">{c.name}</td>
+                      <td className="py-3.5 px-4 text-slate-600">{c.description || '—'}</td>
+                      <td className="py-3.5 px-4">
                         {c.active ? (
-                          <span className="text-emerald-700 font-bold">Active</span>
+                          <span className="text-emerald-700 font-bold text-xs">Active</span>
                         ) : (
-                          <span className="text-slate-400">Inactive</span>
+                          <span className="text-slate-400 text-xs">Inactive</span>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3.5 px-4 text-right">
                         <button
                           type="button"
                           onClick={() => handleToggleCategoryActive(c)}
-                          className="px-2.5 py-1 text-xs font-medium rounded bg-slate-100 hover:bg-slate-200"
+                          className="px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 hover:bg-slate-200 cursor-pointer"
                         >
                           {c.active ? 'Deactivate' : 'Activate'}
                         </button>
@@ -434,27 +434,27 @@ export const SettingsPage: React.FC = () => {
         {/* Tab 3: Programmes */}
         {activeTab === 'programmes' && (
           <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-            <div className="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center text-xs">
-              <span className="font-bold text-slate-800 uppercase">
+            <div className="p-4 sm:px-6 bg-slate-50 border-b border-slate-200 flex justify-between items-center text-sm">
+              <span className="font-bold text-slate-800 uppercase tracking-wide">
                 Active Departmental Programmes
               </span>
             </div>
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
-                  <th className="py-2.5 px-4">Code</th>
-                  <th className="py-2.5 px-4">Programme Title</th>
-                  <th className="py-2.5 px-4">Department</th>
-                  <th className="py-2.5 px-4">Status</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Code</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Programme Title</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Department</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {programmes.map((p) => (
                   <tr key={p.id}>
-                    <td className="py-3 px-4 font-mono font-bold text-[#002147]">{p.code}</td>
-                    <td className="py-3 px-4 font-semibold text-slate-900">{p.name}</td>
-                    <td className="py-3 px-4 text-slate-600">{p.department}</td>
-                    <td className="py-3 px-4 text-emerald-700 font-bold">Active</td>
+                    <td className="py-3.5 px-4 font-mono font-bold text-[#002147]">{p.code}</td>
+                    <td className="py-3.5 px-4 font-semibold text-slate-900">{p.name}</td>
+                    <td className="py-3.5 px-4 text-slate-600">{p.department}</td>
+                    <td className="py-3.5 px-4 text-emerald-700 font-bold text-xs">Active</td>
                   </tr>
                 ))}
               </tbody>

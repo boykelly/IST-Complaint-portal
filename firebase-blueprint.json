@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated staff and administrator profiles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["Administrator", "Head of Department", "Secretary", "Reviewer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Student complaint records",
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string" },
+        "studentName": { "type": "string" },
+        "indexNumber": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "programme": { "type": "string" },
+        "courseCode": { "type": "string" },
+        "academicYearLevel": { "type": "string" },
+        "semester": { "type": "string" },
+        "statement": { "type": "string" },
+        "status": { "type": "string", "enum": ["Submitted", "Under Review", "Pending Student Information", "Referred", "Resolved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reference", "studentName", "indexNumber", "statement", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Staff profile documents"
+    },
+    "/complaints/{complaintId}": {
+      "schema": "Complaint",
+      "description": "Submitted student complaint records"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId);
+    }
+
+    match /complaints/{complaintId} {
+      // Anyone can create a complaint with valid fields
+      allow create: if request.resource.data.studentName is string
+                    && request.resource.data.studentName.size() <= 200
+                    && request.resource.data.statement is string
+                    && request.resource.data.statement.size() <= 5000;
+      // Staff members can read and update complaints
+      allow read, update: if isSignedIn();
+    }
+  }
+}
