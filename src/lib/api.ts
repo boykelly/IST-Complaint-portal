@@ -53,7 +53,14 @@ async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    throw new Error(data.error || `Request failed with status ${res.status}`);
+    const rawError = data?.error;
+    const message =
+      typeof rawError === 'string'
+        ? rawError
+        : rawError && typeof rawError === 'object' && typeof rawError.message === 'string'
+          ? rawError.message
+          : `Request failed with status ${res.status}`;
+    throw new Error(message);
   }
 
   return data as T;

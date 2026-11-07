@@ -24,7 +24,15 @@ export const LoginPage: React.FC = () => {
   const from = (location.state as any)?.from?.pathname || '/admin/dashboard';
 
   useEffect(() => {
-    if (googleAuthError) setErrorMessage(googleAuthError);
+    if (googleAuthError) {
+      setGoogleLoading(false);
+      setErrorMessage(googleAuthError);
+      try {
+        sessionStorage.removeItem(GOOGLE_REDIRECT_PATH_KEY);
+      } catch {
+        // Ignore storage errors while clearing a failed redirect attempt.
+      }
+    }
   }, [googleAuthError]);
 
   useEffect(() => {
@@ -52,8 +60,12 @@ export const LoginPage: React.FC = () => {
     try {
       await login(email.trim(), password);
       navigate(from, { replace: true });
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Invalid email or password.');
+    } catch (err: unknown) {
+      setErrorMessage(
+        err instanceof Error && err.message && err.message !== '[object Object]'
+          ? err.message
+          : 'Invalid email or password.'
+      );
     } finally {
       setLoading(false);
     }

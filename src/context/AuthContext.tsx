@@ -33,6 +33,20 @@ function getGoogleAuthError(error: unknown): string {
   }
 }
 
+function getReadableError(error: unknown): string {
+  if (error instanceof Error && error.message && error.message !== '[object Object]') {
+    return error.message;
+  }
+
+  if (error && typeof error === 'object') {
+    const candidate = error as { message?: unknown; error?: unknown };
+    if (typeof candidate.message === 'string' && candidate.message) return candidate.message;
+    if (typeof candidate.error === 'string' && candidate.error) return candidate.error;
+  }
+
+  return getGoogleAuthError(error);
+}
+
 interface AuthContextType {
   user: StaffUser | null;
   isAuthenticated: boolean;
@@ -123,9 +137,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (error instanceof Error && error.message.includes('No email')) {
           setGoogleAuthError(error.message);
         } else if (error instanceof Error && !('code' in error)) {
-          setGoogleAuthError(error.message || 'Google sign-in could not be completed.');
+          setGoogleAuthError(getReadableError(error));
         } else {
-          setGoogleAuthError(getGoogleAuthError(error));
+          setGoogleAuthError(getReadableError(error));
         }
       })
       .finally(() => {
