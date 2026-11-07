@@ -1,0 +1,6 @@
+{
+  "name": "ATU Information Systems Complaint Portal",
+  "description": "Official complaint submission, tracking, and resolution portal for the Information Systems Department at Accra Technical University (ATU).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
