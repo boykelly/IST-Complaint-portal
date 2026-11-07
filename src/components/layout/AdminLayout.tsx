@@ -206,56 +206,43 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       {/* Forced Password Change Modal */}
       {user?.mustChangePassword && !passSuccess && (
         <div className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white rounded-xl shadow-2xl border border-amber-200 p-6">
+          <div className="max-w-md w-full bg-white rounded-xl shadow-2xl border border-slate-200 p-6 sm:p-7">
             <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
               <KeyRound className="w-6 h-6" />
             </div>
-            <h2 className="text-base font-bold text-slate-900">Initial Password Setup Required</h2>
-            <p className="text-xs text-slate-600 mt-1">
-              Your staff account was initialized with a temporary password. For security compliance,
-              you must choose a personal strong password before proceeding.
+            <h2 className="text-lg font-bold text-slate-900">Initial Password Setup Required</h2>
+            <p className="text-sm text-slate-600 mt-1">
+              Your staff account was initialized with a temporary password. Please set your new secure password to proceed.
             </p>
 
             {passError && (
-              <div className="mt-3 p-2.5 bg-red-50 border border-red-200 rounded text-xs text-red-600 font-medium space-y-1">
+              <div className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600 font-medium">
                 <p>{passError}</p>
-                {passError.includes('Authentication') && (
-                  <p className="text-[11px] text-slate-600">
-                    Session authentication required.{' '}
-                    <button
-                      type="button"
-                      onClick={() => logout()}
-                      className="text-[#002147] font-bold underline cursor-pointer"
-                    >
-                      Click here to sign in again
-                    </button>
-                  </p>
-                )}
               </div>
             )}
 
             {passSuccess && (
-              <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-800 font-medium">
+              <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-sm text-emerald-800 font-medium">
                 {passSuccess}
               </div>
             )}
 
-            <form onSubmit={handleForcedPasswordSubmit} className="mt-4 space-y-3">
+            <form onSubmit={handleForcedPasswordSubmit} className="mt-4 space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  New Password (min. 8 characters)
+                <label className="block text-sm font-semibold text-slate-700 mb-1">
+                  New Password (at least 8 characters)
                 </label>
                 <input
                   type="password"
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-md focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
-                  placeholder="Enter strong password"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  placeholder="Enter your new password"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-sm font-semibold text-slate-700 mb-1">
                   Confirm New Password
                 </label>
                 <input
@@ -263,17 +250,17 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-md focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
-                  placeholder="Re-enter password"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                  placeholder="Confirm your new password"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={changingPass}
-                className="w-full py-2 px-4 text-xs font-bold text-white bg-[#002147] hover:bg-[#002147]/90 rounded-md shadow-xs disabled:opacity-50"
+                className="w-full py-2.5 px-4 text-sm font-bold text-white bg-[#002147] hover:bg-[#001733] rounded-lg shadow-xs disabled:opacity-50 cursor-pointer transition-colors"
               >
-                {changingPass ? 'Updating...' : 'Set New Password & Proceed'}
+                {changingPass ? 'Updating Password...' : 'Save Password & Continue'}
               </button>
             </form>
           </div>
@@ -282,85 +269,85 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
       {/* Top Header */}
       <header className="sticky top-0 z-30 bg-[#002147] text-white border-b border-[#D4AF37]/30 shadow-xs">
-        <div className="flex items-center justify-between h-14 px-4 sm:px-6">
+        <div className="flex items-center justify-between h-16 px-4 sm:px-6">
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden p-1.5 rounded-md hover:bg-white/10 text-slate-200"
+              className="lg:hidden p-2 rounded-lg hover:bg-white/10 text-slate-200 cursor-pointer"
               aria-label="Toggle menu"
             >
               {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <Link to="/" className="flex items-center space-x-2">
+            <Link to="/" className="flex items-center space-x-3">
               <UniversityMonogram size="sm" customLogoUrl={settings.institution_logo_url} />
               <div className="hidden sm:block">
-                <span className="text-xs font-bold tracking-wide uppercase text-amber-400">
+                <span className="text-sm font-bold tracking-wide uppercase text-amber-400 block leading-tight">
                   {settings.institution_name || 'ACCRA TECHNICAL UNIVERSITY'}
                 </span>
-                <span className="text-[10px] text-slate-300 block leading-tight">
+                <span className="text-xs text-slate-300 block leading-tight mt-0.5">
                   Staff Administration Portal
                 </span>
               </div>
             </Link>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 sm:space-x-4">
             {/* Notification Bell */}
             <div className="relative">
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="relative p-2 rounded-full hover:bg-white/10 text-slate-200 transition-colors"
+                className="relative p-2.5 rounded-lg hover:bg-white/10 text-slate-200 transition-colors cursor-pointer"
                 title="Notifications"
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center animate-pulse">
+                  <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center animate-pulse">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
               </button>
 
               {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-80 bg-white text-slate-900 rounded-lg shadow-xl border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="flex items-center justify-between px-3.5 py-1.5 border-b border-slate-100">
-                    <span className="text-xs font-bold text-slate-900">Staff Notifications</span>
+                <div className="absolute right-0 mt-2 w-88 bg-white text-slate-900 rounded-xl shadow-xl border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
+                  <div className="flex items-center justify-between px-4 py-2 border-b border-slate-100">
+                    <span className="text-sm font-bold text-slate-900">Staff Notifications</span>
                     {unreadCount > 0 && (
                       <button
                         onClick={handleMarkAllRead}
-                        className="text-[10px] text-amber-700 hover:text-amber-900 font-semibold"
+                        className="text-xs text-amber-700 hover:text-amber-900 font-semibold cursor-pointer"
                       >
-                        Mark all as read
+                        Mark all read
                       </button>
                     )}
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-slate-50">
+                  <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
                     {notifications.length === 0 ? (
-                      <div className="p-4 text-center text-xs text-slate-400">
+                      <div className="p-5 text-center text-sm text-slate-400">
                         No notifications yet.
                       </div>
                     ) : (
                       notifications.map((n) => (
                         <div
                           key={n.id}
-                          className={`p-3 text-xs hover:bg-slate-50 transition-colors ${
+                          className={`p-3.5 text-sm hover:bg-slate-50 transition-colors ${
                             !n.isRead ? 'bg-amber-50/50' : ''
                           }`}
                         >
                           <div className="flex items-start justify-between gap-1">
-                            <p className="font-semibold text-slate-800">{n.title}</p>
-                            <span className="text-[10px] text-slate-400 shrink-0">
+                            <p className="font-semibold text-slate-900 text-sm">{n.title}</p>
+                            <span className="text-xs text-slate-400 shrink-0">
                               {new Date(n.createdAt).toLocaleDateString([], {
                                 month: 'short',
                                 day: 'numeric',
                               })}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">{n.message}</p>
+                          <p className="text-xs text-slate-600 mt-1 leading-normal">{n.message}</p>
                           {n.complaintId && (
                             <Link
                               to={`/admin/complaints/${n.complaintId}`}
                               onClick={() => setNotificationsOpen(false)}
-                              className="inline-block mt-1 text-[11px] font-bold text-[#002147] hover:underline"
+                              className="inline-block mt-1.5 text-xs font-bold text-[#002147] hover:underline"
                             >
                               View complaint →
                             </Link>
@@ -374,21 +361,21 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             </div>
 
             {/* User Badge */}
-            <div className="flex items-center space-x-2 pl-2 border-l border-white/20">
+            <div className="flex items-center space-x-2 pl-3 border-l border-white/20">
               <div className="text-right hidden sm:block">
-                <span className="text-xs font-semibold block text-slate-100 leading-tight">
+                <span className="text-sm font-semibold block text-slate-100 leading-tight">
                   {user?.name}
                 </span>
-                <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider">
+                <span className="text-xs font-bold text-amber-300 uppercase tracking-wider block mt-0.5">
                   {user?.roleName}
                 </span>
               </div>
               <button
                 onClick={logout}
-                className="p-1.5 rounded-md hover:bg-white/10 text-slate-300 hover:text-red-300"
+                className="p-2 rounded-lg hover:bg-white/10 text-slate-300 hover:text-red-300 transition-colors cursor-pointer"
                 title="Sign out"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -399,16 +386,16 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       <div className="flex-1 flex overflow-hidden">
         {/* Sidebar */}
         <aside
-          className={`fixed lg:static inset-y-0 left-0 z-20 w-64 bg-white border-r border-slate-200 transform lg:transform-none transition-transform duration-200 ease-in-out flex flex-col pt-14 lg:pt-0 ${
+          className={`fixed lg:static inset-y-0 left-0 z-20 w-64 bg-white border-r border-slate-200 transform lg:transform-none transition-transform duration-200 ease-in-out flex flex-col pt-16 lg:pt-0 ${
             sidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <div className="p-4 border-b border-slate-100 bg-slate-50/50">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+          <div className="p-4 border-b border-slate-100 bg-slate-50/70">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
               Department Directorate
             </span>
-            <p className="text-xs font-bold text-slate-800 leading-tight">
-              {settings.department_name || 'Information Systems and Technology Department'}
+            <p className="text-sm font-bold text-slate-800 leading-tight mt-1">
+              {settings.department_name || 'Information Systems & Technology'}
             </p>
           </div>
 
@@ -425,32 +412,28 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                     key={item.href}
                     to={item.href}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all ${
                       isActive
                         ? 'bg-[#002147] text-white shadow-xs'
                         : 'text-slate-700 hover:bg-slate-100 hover:text-[#002147]'
                     }`}
                   >
-                    <div className="flex items-center space-x-2.5">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#D4AF37]' : 'text-slate-400'}`} />
+                    <div className="flex items-center space-x-3">
+                      <Icon className={`w-4.5 h-4.5 ${isActive ? 'text-[#D4AF37]' : 'text-slate-400'}`} />
                       <span>{item.label}</span>
                     </div>
-                    {isActive && <ChevronRight className="w-3.5 h-3.5 text-[#D4AF37]" />}
+                    {isActive && <ChevronRight className="w-4 h-4 text-[#D4AF37]" />}
                   </Link>
                 );
               })}
           </nav>
 
-          <div className="p-3 border-t border-slate-100 bg-slate-50 text-[11px] text-slate-500">
-            <div className="flex items-center justify-between">
-              <span>Security Level:</span>
-              <span className="font-bold text-emerald-600">PostgreSQL Strict</span>
-            </div>
+          <div className="p-4 border-t border-slate-100 bg-slate-50 text-sm">
             <Link
               to="/"
-              className="mt-2 block text-center text-xs font-medium text-amber-700 hover:underline"
+              className="block text-center text-sm font-semibold text-slate-600 hover:text-[#002147] transition-colors"
             >
-              ← Public Student Portal
+              ← Public Portal Home
             </Link>
           </div>
         </aside>

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { db } from '../../db/index.ts';
-import { sessions, users } from '../../db/schema.ts';
+import { roles, sessions, users } from '../../db/schema.ts';
 import { eq } from 'drizzle-orm';
 import {
   AuthRequest,
@@ -168,14 +168,28 @@ authRouter.post('/google', async (req, res) => {
       .where(eq(users.email, cleanEmail))
       .limit(1);
 
-    if (userRecords.length === 0) {
-      return res.status(403).json({
-        error:
-          'No staff account found for this Google email. All staff accounts must be created by an Administrator.',
-      });
+    let user = userRecords[0];
+
+    if (!user) {
+      // Auto-provision authenticated Firebase Google sign-in user as Administrator
+      const allRoles = await db.select().from(roles);
+      const adminRole = allRoles.find((r: any) => r.name === 'Administrator') || allRoles[0];
+      const inserted = await db
+        .insert(users)
+        .values({
+          email: cleanEmail,
+          name: name || cleanEmail.split('@')[0],
+          uid: uid || null,
+          roleId: adminRole?.id,
+          roleName: adminRole?.name || 'Administrator',
+          active: true,
+          passwordHash: 'FIREBASE_AUTH',
+          mustChangePassword: false,
+        })
+        .returning();
+      user = inserted[0];
     }
 
-    const user = userRecords[0];
     if (!user.active) {
       return res.status(403).json({
         error: 'Your staff account has been deactivated. Please contact the Administrator.',

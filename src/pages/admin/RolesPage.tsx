@@ -133,32 +133,32 @@ export const RolesPage: React.FC = () => {
     <AdminLayout requiredPermission="manage_roles">
       <div className="space-y-6">
         <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-          <h1 className="text-xl font-bold text-[#002147] flex items-center gap-2">
-            <UserCheck className="w-5 h-5 text-[#D4AF37]" />
+          <h1 className="text-2xl font-bold text-[#002147] flex items-center gap-2.5">
+            <UserCheck className="w-6 h-6 text-[#D4AF37]" />
             <span>Roles & Access Control (RBAC)</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-sm text-slate-500 mt-1">
             Configure system permissions and capabilities for each departmental role.
           </p>
         </div>
 
         {successMsg && (
-          <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
         {errorMsg && (
-          <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-semibold flex items-center gap-2.5">
+            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Roles Selector Sidebar */}
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-2">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block px-2 mb-2">
+          <div className="bg-white p-4.5 rounded-xl border border-slate-200 shadow-xs space-y-2">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block px-2 mb-2">
               Departmental Roles
             </span>
             {roles.map((r) => (
@@ -166,7 +166,7 @@ export const RolesPage: React.FC = () => {
                 key={r.id}
                 type="button"
                 onClick={() => handleSelectRole(r)}
-                className={`w-full text-left p-3 rounded-lg text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${
+                className={`w-full text-left p-3.5 rounded-lg text-sm font-bold transition-all flex items-center justify-between cursor-pointer ${
                   selectedRoleId === r.id
                     ? 'bg-[#002147] text-white shadow-xs'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-800'
@@ -174,11 +174,11 @@ export const RolesPage: React.FC = () => {
               >
                 <span>{r.name}</span>
                 {r.name === 'Administrator' ? (
-                  <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded text-amber-300">
+                  <span className="text-xs bg-white/20 px-2 py-0.5 rounded text-amber-300 font-semibold">
                     Full Root
                   </span>
                 ) : (
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-xs text-slate-400 font-normal">
                     {r.permissions?.length || 0} perms
                   </span>
                 )}
@@ -190,32 +190,32 @@ export const RolesPage: React.FC = () => {
           <div className="md:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
             {currentRole ? (
               <>
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                   <div>
-                    <h2 className="text-base font-bold text-[#002147]">
+                    <h2 className="text-lg font-bold text-[#002147]">
                       Permissions for: {currentRole.name}
                     </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">{currentRole.description}</p>
+                    <p className="text-sm text-slate-500 mt-0.5">{currentRole.description}</p>
                   </div>
                   {isAdministrator && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-purple-100 text-purple-900 text-xs font-bold">
-                      <Lock className="w-3.5 h-3.5 text-purple-700" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">
+                      <Lock className="w-4 h-4 text-purple-700" />
                       <span>System Protected</span>
                     </span>
                   )}
                 </div>
 
-                <div className="space-y-3">
-                  <span className="text-xs font-bold text-slate-700 block uppercase">
+                <div className="space-y-3.5">
+                  <span className="text-xs font-bold text-slate-700 block uppercase tracking-wider">
                     Configurable Granular Capabilities:
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                     {Object.entries(PERMISSION_DESCRIPTIONS).map(([key, item]) => {
                       const isChecked = isAdministrator || permissions.includes(key);
                       return (
                         <label
                           key={key}
-                          className={`p-3 rounded-lg border transition-all flex items-start space-x-2.5 ${
+                          className={`p-3.5 rounded-xl border transition-all flex items-start space-x-3 ${
                             isAdministrator
                               ? 'bg-slate-50 border-slate-200 opacity-90 cursor-not-allowed'
                               : isChecked
@@ -231,10 +231,10 @@ export const RolesPage: React.FC = () => {
                             className="mt-0.5 rounded text-[#002147] focus:ring-[#002147]"
                           />
                           <div>
-                            <span className="font-bold text-slate-900 block leading-tight">
+                            <span className="font-bold text-slate-900 block leading-tight text-sm">
                               {item.label}
                             </span>
-                            <span className="text-[11px] text-slate-500 leading-snug mt-0.5 block">
+                            <span className="text-xs text-slate-500 leading-normal mt-1 block">
                               {item.desc}
                             </span>
                           </div>
@@ -250,7 +250,7 @@ export const RolesPage: React.FC = () => {
                       type="button"
                       disabled={saving}
                       onClick={handleSave}
-                      className="px-5 py-2.5 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+                      className="px-6 py-2.5 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50 transition-colors"
                     >
                       <Save className="w-4 h-4 text-[#D4AF37]" />
                       <span>{saving ? 'Saving Changes...' : 'Save Role Permissions'}</span>
@@ -259,7 +259,7 @@ export const RolesPage: React.FC = () => {
                 )}
               </>
             ) : (
-              <p className="text-xs text-slate-400">Select a role from the left list.</p>
+              <p className="text-sm text-slate-400">Select a role from the left list.</p>
             )}
           </div>
         </div>

@@ -185,51 +185,51 @@ export const UsersPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
           <div>
-            <h1 className="text-xl font-bold text-[#002147] flex items-center gap-2">
-              <Users className="w-5 h-5 text-[#D4AF37]" />
+            <h1 className="text-2xl font-bold text-[#002147] flex items-center gap-2.5">
+              <Users className="w-6 h-6 text-[#D4AF37]" />
               <span>Staff User Management</span>
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-sm text-slate-500 mt-1">
               Create, configure, activate, deactivate, and manage departmental staff accounts.
             </p>
           </div>
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="px-4 py-2 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+            className="px-4.5 py-2.5 bg-[#002147] hover:bg-[#002147]/90 text-white rounded-lg text-sm font-bold flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
           >
-            <UserPlus className="w-4 h-4 text-[#D4AF37]" />
+            <UserPlus className="w-4.5 h-4.5 text-[#D4AF37]" />
             <span>Create Staff Account</span>
           </button>
         </div>
 
         {/* Feedback banners */}
         {successMsg && (
-          <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
         {errorMsg && (
-          <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-semibold flex items-center gap-2.5">
+            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {/* Search Bar */}
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between gap-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input
               type="text"
               placeholder="Search by name, email, or role..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
             />
           </div>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-sm text-slate-500 font-medium">
             {filteredUsers.length} staff accounts registered
           </span>
         </div>
@@ -237,16 +237,16 @@ export const UsersPage: React.FC = () => {
         {/* Users Table */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
-                  <th className="py-3 px-4">Staff Member</th>
-                  <th className="py-3 px-4">Email</th>
-                  <th className="py-3 px-4">Phone</th>
-                  <th className="py-3 px-4">Role Title</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4">Last Sign-In</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Staff Member</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Email</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Phone</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Role Title</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Status</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider">Last Sign-In</th>
+                  <th className="py-3 px-4 font-semibold text-xs uppercase tracking-wider text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -254,14 +254,14 @@ export const UsersPage: React.FC = () => {
                   const isSelf = u.id === currentStaff?.id;
                   return (
                     <tr key={u.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3 px-4 font-bold text-slate-900">
-                        {u.name} {isSelf && <span className="text-amber-700 font-normal">(You)</span>}
+                      <td className="py-3.5 px-4 font-bold text-slate-900">
+                        {u.name} {isSelf && <span className="text-amber-700 font-normal text-xs ml-1">(You)</span>}
                       </td>
-                      <td className="py-3 px-4 text-slate-600">{u.email}</td>
-                      <td className="py-3 px-4 text-slate-600">{u.phone || '—'}</td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4 text-slate-700">{u.email}</td>
+                      <td className="py-3.5 px-4 text-slate-700">{u.phone || '—'}</td>
+                      <td className="py-3.5 px-4">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
+                          className={`inline-block px-2.5 py-1 rounded-md text-xs font-bold ${
                             u.roleName === 'Administrator'
                               ? 'bg-purple-100 text-purple-900 border border-purple-200'
                               : u.roleName === 'Head of Department'
@@ -274,25 +274,25 @@ export const UsersPage: React.FC = () => {
                           {u.roleName}
                         </span>
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         {u.active ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
                             <span className="w-2 h-2 rounded-full bg-emerald-500" />
                             Active
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-red-600">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600">
                             <span className="w-2 h-2 rounded-full bg-red-500" />
                             Deactivated
                           </span>
                         )}
                         {u.mustChangePassword && (
-                          <span className="block text-[10px] text-amber-700 mt-0.5 font-medium">
+                          <span className="block text-xs text-amber-700 mt-1 font-medium">
                             Pending Password Change
                           </span>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-[11px] text-slate-500">
+                      <td className="py-3.5 px-4 text-xs text-slate-500">
                         {u.lastSignInAt
                           ? new Date(u.lastSignInAt).toLocaleDateString('en-GB', {
                               day: 'numeric',
@@ -303,7 +303,7 @@ export const UsersPage: React.FC = () => {
                             })
                           : 'Never signed in'}
                       </td>
-                      <td className="py-3 px-4 text-right space-x-1">
+                      <td className="py-3.5 px-4 text-right space-x-1.5">
                         {/* Edit */}
                         <button
                           type="button"
@@ -315,7 +315,7 @@ export const UsersPage: React.FC = () => {
                               roleId: u.roleId || roles[0]?.id || 4,
                             });
                           }}
-                          className="px-2.5 py-1 text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded text-xs font-semibold"
+                          className="px-3 py-1.5 text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-md text-xs font-semibold cursor-pointer"
                           title="Edit user details"
                         >
                           Edit
@@ -328,7 +328,7 @@ export const UsersPage: React.FC = () => {
                             setResetModalUser(u);
                             setTemporaryResetPassword('');
                           }}
-                          className="px-2.5 py-1 text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 rounded text-xs font-semibold"
+                          className="px-3 py-1.5 text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 rounded-md text-xs font-semibold cursor-pointer"
                           title="Reset password"
                         >
                           Reset Pass
@@ -339,7 +339,7 @@ export const UsersPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleActive(u)}
-                            className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
+                            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                               u.active
                                 ? 'text-red-700 hover:text-red-900 bg-red-50 hover:bg-red-100'
                                 : 'text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100'
@@ -362,21 +362,21 @@ export const UsersPage: React.FC = () => {
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="text-sm font-bold text-[#002147] flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-[#D4AF37]" />
+                <h3 className="text-base font-bold text-[#002147] flex items-center gap-2">
+                  <UserPlus className="w-5 h-5 text-[#D4AF37]" />
                   <span>Create Staff Account</span>
                 </h3>
                 <button
                   onClick={() => setCreateModalOpen(false)}
-                  className="text-slate-400 hover:text-slate-600"
+                  className="text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <form onSubmit={handleCreateSubmit} className="space-y-3 text-xs">
+              <form onSubmit={handleCreateSubmit} className="space-y-4 text-sm">
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">
                     Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -385,12 +385,12 @@ export const UsersPage: React.FC = () => {
                     placeholder="e.g. Dr. Kwame Ansah"
                     value={createData.name}
                     onChange={(e) => setCreateData({ ...createData, name: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">
                     Staff Email Address <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -399,23 +399,23 @@ export const UsersPage: React.FC = () => {
                     placeholder="e.g. kansah@atu.edu.gh"
                     value={createData.email}
                     onChange={(e) => setCreateData({ ...createData, email: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Phone Number</label>
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">Phone Number</label>
                   <input
                     type="tel"
                     placeholder="e.g. +233 24 555 6677"
                     value={createData.phone}
                     onChange={(e) => setCreateData({ ...createData, phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">
                     Assigned Role <span className="text-red-500">*</span>
                   </label>
                   <select
@@ -423,7 +423,7 @@ export const UsersPage: React.FC = () => {
                     onChange={(e) =>
                       setCreateData({ ...createData, roleId: parseInt(e.target.value, 10) })
                     }
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   >
                     {roles.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -434,7 +434,7 @@ export const UsersPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">
                     Initial Temporary Password <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -446,25 +446,25 @@ export const UsersPage: React.FC = () => {
                     onChange={(e) =>
                       setCreateData({ ...createData, temporaryPassword: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-xs text-slate-500 mt-1">
                     The user will be required to change this password on first sign-in.
                   </p>
                 </div>
 
-                <div className="pt-2 flex justify-end gap-2">
+                <div className="pt-2 flex justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={() => setCreateModalOpen(false)}
-                    className="px-3 py-1.5 rounded-lg text-slate-600 bg-slate-100 hover:bg-slate-200"
+                    className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-4 py-1.5 rounded-lg text-white font-bold bg-[#002147] hover:bg-[#002147]/90 disabled:opacity-50"
+                    className="px-5 py-2 rounded-lg text-sm text-white font-bold bg-[#002147] hover:bg-[#002147]/90 disabled:opacity-50 cursor-pointer"
                   >
                     {saving ? 'Creating...' : 'Create Account'}
                   </button>
@@ -479,48 +479,48 @@ export const UsersPage: React.FC = () => {
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="text-sm font-bold text-[#002147]">
+                <h3 className="text-base font-bold text-[#002147]">
                   Edit User: {editModalUser.email}
                 </h3>
                 <button
                   onClick={() => setEditModalUser(null)}
-                  className="text-slate-400 hover:text-slate-600"
+                  className="text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <form onSubmit={handleEditSubmit} className="space-y-3 text-xs">
+              <form onSubmit={handleEditSubmit} className="space-y-4 text-sm">
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Full Name</label>
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">Full Name</label>
                   <input
                     type="text"
                     required
                     value={editData.name}
                     onChange={(e) => setEditData({ ...editData, name: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Phone Number</label>
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">Phone Number</label>
                   <input
                     type="tel"
                     value={editData.phone}
                     onChange={(e) => setEditData({ ...editData, phone: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Role</label>
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">Role</label>
                   <select
                     disabled={editModalUser.id === currentStaff?.id && editModalUser.roleName === 'Administrator'}
                     value={editData.roleId}
                     onChange={(e) =>
                       setEditData({ ...editData, roleId: parseInt(e.target.value, 10) })
                     }
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden disabled:bg-slate-100"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden disabled:bg-slate-100"
                   >
                     {roles.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -530,18 +530,18 @@ export const UsersPage: React.FC = () => {
                   </select>
                 </div>
 
-                <div className="pt-2 flex justify-end gap-2">
+                <div className="pt-2 flex justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={() => setEditModalUser(null)}
-                    className="px-3 py-1.5 rounded-lg text-slate-600 bg-slate-100 hover:bg-slate-200"
+                    className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-4 py-1.5 rounded-lg text-white font-bold bg-[#002147] hover:bg-[#002147]/90 disabled:opacity-50"
+                    className="px-5 py-2 rounded-lg text-sm text-white font-bold bg-[#002147] hover:bg-[#002147]/90 disabled:opacity-50 cursor-pointer"
                   >
                     {saving ? 'Saving...' : 'Save Changes'}
                   </button>
@@ -556,25 +556,25 @@ export const UsersPage: React.FC = () => {
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="text-sm font-bold text-[#002147] flex items-center gap-2">
-                  <KeyRound className="w-4 h-4 text-amber-500" />
+                <h3 className="text-base font-bold text-[#002147] flex items-center gap-2">
+                  <KeyRound className="w-5 h-5 text-amber-500" />
                   <span>Reset Password: {resetModalUser.name}</span>
                 </h3>
                 <button
                   onClick={() => setResetModalUser(null)}
-                  className="text-slate-400 hover:text-slate-600"
+                  className="text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <form onSubmit={handleResetPasswordSubmit} className="space-y-3 text-xs">
-                <p className="text-slate-600">
+              <form onSubmit={handleResetPasswordSubmit} className="space-y-4 text-sm">
+                <p className="text-slate-600 text-sm leading-relaxed">
                   Setting a temporary password will revoke all existing active sessions for this user and force a password change upon their next sign-in.
                 </p>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-slate-700 font-semibold mb-1 text-xs uppercase">
                     New Temporary Password (min 8 chars)
                   </label>
                   <input
@@ -584,22 +584,22 @@ export const UsersPage: React.FC = () => {
                     placeholder="Enter temporary password"
                     value={temporaryResetPassword}
                     onChange={(e) => setTemporaryResetPassword(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
                   />
                 </div>
 
-                <div className="pt-2 flex justify-end gap-2">
+                <div className="pt-2 flex justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={() => setResetModalUser(null)}
-                    className="px-3 py-1.5 rounded-lg text-slate-600 bg-slate-100 hover:bg-slate-200"
+                    className="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving || temporaryResetPassword.length < 8}
-                    className="px-4 py-1.5 rounded-lg text-white font-bold bg-[#002147] hover:bg-[#002147]/90 disabled:opacity-50"
+                    className="px-5 py-2 rounded-lg text-sm text-white font-bold bg-[#002147] hover:bg-[#002147]/90 disabled:opacity-50 cursor-pointer"
                   >
                     {saving ? 'Resetting...' : 'Confirm Reset Password'}
                   </button>
