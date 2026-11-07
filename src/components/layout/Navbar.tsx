@@ -63,23 +63,23 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo & Portal Brand */}
-          <Link to="/" className="flex items-center space-x-3 group">
+          <Link to="/" className="flex min-w-0 items-center space-x-3 group">
             <UniversityMonogram
               size="md"
               customLogoUrl={settings.institution_logo_url}
             />
-            <div>
+            <div className="min-w-0">
               <div className="font-bold text-slate-900 leading-tight group-hover:text-[#002147] transition-colors flex items-center gap-2">
-                <span>{settings.portal_title || 'ATU IST Complaint Portal'}</span>
+                <span className="truncate">{settings.portal_title || 'ATU IST Complaint Portal'}</span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium">
+              <p className="hidden sm:block text-[11px] text-slate-500 font-medium truncate">
                 Official Student Academic & Administrative Resolution Portal
               </p>
             </div>
           </Link>
 
           {/* Desktop Links */}
-          <nav className="hidden md:flex items-center space-x-1 sm:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-1 sm:space-x-2 shrink-0">
             <Link
               to="/complaints/new"
               className={`px-3.5 py-2 rounded-md text-sm font-semibold transition-all flex items-center gap-1.5 ${
@@ -88,7 +88,7 @@ export const Navbar: React.FC = () => {
                   : 'text-slate-700 hover:text-[#002147] hover:bg-slate-100'
               }`}
             >
-              <FileText className="w-4 h-4 text-[#D4AF37]" />
+              <FileText className="w-4 h-4 text-slate-500" />
               <span>Submit Complaint</span>
             </Link>
 
@@ -185,7 +185,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Mobile menu toggle */}
-          <div className="flex md:hidden items-center space-x-2">
+          <div className="flex lg:hidden items-center space-x-2 shrink-0">
             {isAuthenticated && (
               <Link
                 to="/admin/dashboard"
@@ -207,7 +207,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile menu drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}

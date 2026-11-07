@@ -28,7 +28,7 @@ import { UsersPage } from './pages/admin/UsersPage.tsx';
 const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-[#D4AF37]/30 selection:text-slate-900">
     <Navbar />
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main className="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
       {children}
     </main>
     <Footer />
