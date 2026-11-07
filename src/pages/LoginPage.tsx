@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { signInWithPopup } from 'firebase/auth';
+import { signInWithRedirect } from 'firebase/auth';
 import { AlertCircle, ArrowRight, Lock, Mail } from 'lucide-react';
 import { UniversityMonogram } from '../components/layout/UniversityMonogram.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useConfig } from '../context/ConfigContext.tsx';
-import { auth, googleAuthProvider } from '../lib/firebase.ts';
+import { auth, googleAuthProvider, GOOGLE_REDIRECT_PENDING_KEY } from '../lib/firebase.ts';
+
+const GOOGLE_REDIRECT_PATH_KEY = 'atu_google_redirect_path';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, loginWithGoogle, isAuthenticated } = useAuth();
+  const { login, isAuthenticated, isLoading: authLoading, googleAuthError } = useAuth();
   const { settings } = useConfig();
 
   const [email, setEmail] = useState('');
@@ -21,11 +23,22 @@ export const LoginPage: React.FC = () => {
 
   const from = (location.state as any)?.from?.pathname || '/admin/dashboard';
 
-  // If already authenticated, redirect
-  if (isAuthenticated) {
-    navigate('/admin/dashboard', { replace: true });
-    return null;
-  }
+  useEffect(() => {
+    if (googleAuthError) setErrorMessage(googleAuthError);
+  }, [googleAuthError]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    let destination = from;
+    try {
+      destination = sessionStorage.getItem(GOOGLE_REDIRECT_PATH_KEY) || from;
+      sessionStorage.removeItem(GOOGLE_REDIRECT_PATH_KEY);
+    } catch {
+      // Fall back to the route captured before authentication.
+    }
+    navigate(destination, { replace: true });
+  }, [from, isAuthenticated, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,20 +63,32 @@ export const LoginPage: React.FC = () => {
     setErrorMessage('');
     setGoogleLoading(true);
     try {
-      const result = await signInWithPopup(auth, googleAuthProvider);
-      const user = result.user;
-      if (!user.email) {
-        throw new Error('No email found for this Google account.');
+      try {
+        sessionStorage.setItem(GOOGLE_REDIRECT_PATH_KEY, from);
+        sessionStorage.setItem(GOOGLE_REDIRECT_PENDING_KEY, 'true');
+      } catch {
+        // The default dashboard remains a safe destination if storage is unavailable.
       }
-      await loginWithGoogle(user.email, user.displayName || user.email.split('@')[0], user.uid);
-      navigate(from, { replace: true });
-    } catch (err: any) {
-      console.error('Google Sign-In error:', err);
-      setErrorMessage(err.message || 'Google authentication failed. Please try again.');
-    } finally {
+      await signInWithRedirect(auth, googleAuthProvider);
+    } catch (err: unknown) {
+      console.error('Google Sign-In redirect error:', err);
       setGoogleLoading(false);
+      setErrorMessage('Google sign-in could not be started. Please try again or use staff email sign-in.');
     }
   };
+
+  if (authLoading || isAuthenticated) {
+    return (
+      <div className="min-h-[75vh] flex items-center justify-center px-4">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-[#002147] border-t-[#D4AF37] rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-sm font-semibold text-slate-600">
+            {googleLoading ? 'Redirecting to Google...' : 'Checking authentication...'}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center py-8 px-4 sm:px-6">

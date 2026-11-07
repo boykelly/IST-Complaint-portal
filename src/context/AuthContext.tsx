@@ -1,6 +1,37 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import {
+  getRedirectResult,
+  onAuthStateChanged,
+  signOut as firebaseSignOut,
+  UserCredential,
+} from 'firebase/auth';
 import { api } from '../lib/api.ts';
 import { StaffUser } from '../types.ts';
+import { auth, GOOGLE_REDIRECT_PENDING_KEY } from '../lib/firebase.ts';
+
+let redirectResultPromise: Promise<UserCredential | null> | null = null;
+
+function getGoogleAuthError(error: unknown): string {
+  const code = error && typeof error === 'object' && 'code' in error
+    ? String(error.code)
+    : '';
+
+  switch (code) {
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+    case 'auth/cancelled-redirect-request':
+    case 'auth/redirect-cancelled-by-user':
+      return 'Google sign-in was cancelled. You can try again when ready.';
+    case 'auth/unauthorized-domain':
+      return 'Google sign-in is not enabled for this website domain. Please contact the portal administrator.';
+    case 'auth/operation-not-allowed':
+      return 'Google sign-in is not enabled for this Firebase project. Please contact the portal administrator.';
+    case 'auth/network-request-failed':
+      return 'Google sign-in could not connect. Check your internet connection and try again.';
+    default:
+      return 'Google sign-in could not be completed. Please try again or use staff email sign-in.';
+  }
+}
 
 interface AuthContextType {
   user: StaffUser | null;
@@ -11,6 +42,7 @@ interface AuthContextType {
   loginWithGoogle: (email: string, name: string, uid: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  googleAuthError: string;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -22,11 +54,13 @@ const AuthContext = createContext<AuthContextType>({
   loginWithGoogle: async () => {},
   logout: async () => {},
   refreshUser: async () => {},
+  googleAuthError: '',
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<StaffUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [googleAuthError, setGoogleAuthError] = useState('');
 
   const refreshUser = async () => {
     try {
@@ -40,7 +74,76 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
-    refreshUser();
+    let active = true;
+    let hasPendingRedirect = false;
+
+    try {
+      hasPendingRedirect = sessionStorage.getItem(GOOGLE_REDIRECT_PENDING_KEY) === 'true';
+    } catch {
+      // The custom session remains the source of truth if storage is unavailable.
+    }
+
+    const unsubscribe = onAuthStateChanged(auth, () => {
+      // Firebase state is observed so returning redirect sessions are settled
+      // before the custom staff session is refreshed.
+    });
+
+    if (hasPendingRedirect && !redirectResultPromise) {
+      redirectResultPromise = getRedirectResult(auth);
+    }
+
+    Promise.all([
+      api.auth.getMe().catch(() => null),
+      hasPendingRedirect ? redirectResultPromise : Promise.resolve(null),
+    ])
+      .then(async ([sessionData, redirectResult]) => {
+        if (!active) return;
+
+        if (sessionData?.user) {
+          setUser(sessionData.user);
+        }
+
+        if (redirectResult?.user) {
+          if (!redirectResult.user.email) {
+            throw new Error('No email was returned for this Google account.');
+          }
+
+          setGoogleAuthError('');
+          await api.auth.googleLogin(
+            redirectResult.user.email,
+            redirectResult.user.displayName || redirectResult.user.email.split('@')[0],
+            redirectResult.user.uid
+          ).then((data) => {
+            if (active) setUser(data.user);
+          });
+        }
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        if (error instanceof Error && error.message.includes('No email')) {
+          setGoogleAuthError(error.message);
+        } else if (error instanceof Error && !('code' in error)) {
+          setGoogleAuthError(error.message || 'Google sign-in could not be completed.');
+        } else {
+          setGoogleAuthError(getGoogleAuthError(error));
+        }
+      })
+      .finally(() => {
+        if (hasPendingRedirect) {
+          redirectResultPromise = null;
+          try {
+            sessionStorage.removeItem(GOOGLE_REDIRECT_PENDING_KEY);
+          } catch {
+            // Ignore storage errors after the redirect has been consumed.
+          }
+        }
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   const login = async (email: string, pass: string) => {
@@ -60,6 +163,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (err) {
       console.error('Logout error:', err);
     } finally {
+      await firebaseSignOut(auth).catch(() => {});
       setUser(null);
     }
   };
@@ -81,6 +185,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loginWithGoogle,
         logout,
         refreshUser,
+        googleAuthError,
       }}
     >
       {children}

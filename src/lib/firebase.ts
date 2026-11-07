@@ -7,6 +7,8 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const firestoreDb = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const googleAuthProvider = new GoogleAuthProvider();
+googleAuthProvider.setCustomParameters({ prompt: 'select_account' });
+export const GOOGLE_REDIRECT_PENDING_KEY = 'atu_google_redirect_pending';
 
 // Connection check on boot
 export async function testFirestoreConnection() {
