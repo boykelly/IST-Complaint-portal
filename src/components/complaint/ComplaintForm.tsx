@@ -274,42 +274,10 @@ export const ComplaintForm: React.FC = () => {
           </div>
         </div>
 
-        {/* Course Info (Optional) */}
-        <div className="pt-2 border-t border-slate-100">
-          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 pb-1 border-b border-slate-100">
-            2. Course Details <span className="text-slate-400 font-normal lowercase">(optional)</span>
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-1.5">Course Code</label>
-              <input
-                type="text"
-                placeholder="e.g. IST 301"
-                value={formData.courseCode}
-                onChange={(e) =>
-                  setFormData({ ...formData, courseCode: e.target.value.toUpperCase() })
-                }
-                className="w-full px-3.5 py-2.5 text-sm text-slate-800 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002147] focus:outline-hidden uppercase font-mono"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-1.5">Course Title</label>
-              <input
-                type="text"
-                placeholder="e.g. Database Systems"
-                value={formData.courseTitle}
-                onChange={(e) => setFormData({ ...formData, courseTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 text-sm text-slate-800 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
-              />
-            </div>
-          </div>
-        </div>
-
         {/* Nature of Complaint */}
         <div className="pt-2 border-t border-slate-100">
           <label className="block text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">
-            3. Nature of Complaint <span className="text-red-500">*</span>
+            2. Nature of Complaint <span className="text-red-500">*</span>
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
@@ -320,11 +288,10 @@ export const ComplaintForm: React.FC = () => {
             ].map((item) => (
               <label
                 key={item.key}
-                className={`p-3.5 rounded-xl border text-sm cursor-pointer flex items-center gap-2.5 transition-colors ${
-                  formData.natureKeys.includes(item.key)
-                    ? 'border-[#002147] bg-blue-50/60 font-bold text-[#002147]'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-medium'
-                }`}
+                className={`p-3.5 rounded-xl border text-sm cursor-pointer flex items-center gap-2.5 transition-colors ${formData.natureKeys.includes(item.key)
+                  ? 'border-[#002147] bg-blue-50/60 font-bold text-[#002147]'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-medium'
+                  }`}
               >
                 <input
                   type="checkbox"
@@ -351,6 +318,38 @@ export const ComplaintForm: React.FC = () => {
               />
             </div>
           )}
+        </div>
+
+        {/* Course Info (Optional) */}
+        <div className="pt-2 border-t border-slate-100">
+          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 pb-1 border-b border-slate-100">
+            3. Course Details <span className="text-slate-400 font-normal lowercase">(optional)</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1.5">Course Code</label>
+              <input
+                type="text"
+                placeholder="e.g. IST 301"
+                value={formData.courseCode}
+                onChange={(e) =>
+                  setFormData({ ...formData, courseCode: e.target.value.toUpperCase() })
+                }
+                className="w-full px-3.5 py-2.5 text-sm text-slate-800 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002147] focus:outline-hidden uppercase font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1.5">Course Title</label>
+              <input
+                type="text"
+                placeholder="e.g. Database Systems"
+                value={formData.courseTitle}
+                onChange={(e) => setFormData({ ...formData, courseTitle: e.target.value })}
+                className="w-full px-3.5 py-2.5 text-sm text-slate-800 bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002147] focus:outline-hidden"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Statement of Complaint */}

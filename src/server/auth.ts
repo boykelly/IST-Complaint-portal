@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { NextFunction, Request, Response } from 'express';
 import { db } from '../db/index.ts';
-import { roles, sessions, users } from '../db/schema.ts';
+import { sessions, users } from '../db/schema.ts';
 import { eq } from 'drizzle-orm';
 
 export interface AuthenticatedUser {
@@ -23,6 +23,21 @@ export interface AuthRequest extends Request {
 }
 
 export const SESSION_COOKIE_NAME = 'atu_portal_session';
+
+const FULL_ADMIN_PERMISSIONS = [
+  'view_complaints',
+  'assign_complaints',
+  'change_status',
+  'respond_complaints',
+  'add_internal_notes',
+  'export_reports',
+  'record_paper_complaint',
+  'manage_categories',
+  'manage_programmes',
+  'manage_users',
+  'manage_roles',
+  'manage_settings',
+];
 
 // Hash a plain password using bcrypt
 export async function hashPassword(password: string): Promise<string> {
@@ -99,38 +114,6 @@ export async function getSessionUser(sessionId: string): Promise<AuthenticatedUs
     return null;
   }
 
-  // Fetch permissions from role
-  let permissions: string[] = [];
-  if (user.roleId) {
-    const roleRecords = await db
-      .select()
-      .from(roles)
-      .where(eq(roles.id, user.roleId))
-      .limit(1);
-
-    if (roleRecords.length > 0 && Array.isArray(roleRecords[0].permissions)) {
-      permissions = roleRecords[0].permissions;
-    }
-  }
-
-  // Administrator role gets all permissions implicitly
-  if (user.roleName === 'Administrator') {
-    permissions = [
-      'view_complaints',
-      'assign_complaints',
-      'change_status',
-      'respond_complaints',
-      'add_internal_notes',
-      'export_reports',
-      'record_paper_complaint',
-      'manage_categories',
-      'manage_programmes',
-      'manage_users',
-      'manage_roles',
-      'manage_settings',
-    ];
-  }
-
   return {
     id: user.id,
     email: user.email,
@@ -140,7 +123,7 @@ export async function getSessionUser(sessionId: string): Promise<AuthenticatedUs
     roleName: user.roleName,
     active: user.active,
     mustChangePassword: user.mustChangePassword,
-    permissions,
+    permissions: [...FULL_ADMIN_PERMISSIONS],
   };
 }
 
@@ -173,21 +156,11 @@ export async function requireStaffAuth(
   next();
 }
 
-// Express Middleware: Check Specific Permission
-export function requirePermission(permission: string) {
+// All authenticated staff accounts can use the complete admin workspace.
+export function requirePermission(_permission: string) {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
     if (!req.user) {
       return res.status(401).json({ error: 'Authentication required' });
-    }
-
-    if (req.user.roleName === 'Administrator') {
-      return next();
-    }
-
-    if (!req.user.permissions.includes(permission)) {
-      return res.status(403).json({
-        error: `Permission denied. You do not have the required authority (${permission}).`,
-      });
     }
 
     next();
